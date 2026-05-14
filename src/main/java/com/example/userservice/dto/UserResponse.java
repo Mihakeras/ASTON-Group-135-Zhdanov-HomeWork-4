@@ -2,11 +2,6 @@ package com.example.userservice.dto;
 
 import java.time.LocalDateTime;
 
-/**
- * Комментарии я оставляю для себя :)
- */
-
-// То, что показываем пользователю (без лишней информации)
 public class UserResponse {
     private Long id;
     private String name;
@@ -14,7 +9,6 @@ public class UserResponse {
     private Integer age;
     private LocalDateTime createdAt;
 
-    // Конструкторы
     public UserResponse() {}
 
     public UserResponse(Long id, String name, String email, Integer age, LocalDateTime createdAt) {
@@ -25,7 +19,6 @@ public class UserResponse {
         this.createdAt = createdAt;
     }
 
-    // Геттеры и сеттеры
     public Long getId() {
         return id;
     }
@@ -64,16 +57,5 @@ public class UserResponse {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
-    }
-
-    @Override
-    public String toString() {
-        return "UserResponse{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", age=" + age +
-                ", createdAt=" + createdAt +
-                '}';
     }
 }

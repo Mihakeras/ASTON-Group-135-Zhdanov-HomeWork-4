@@ -1,13 +1,21 @@
 package com.example.userservice.dto;
 
-/**
- * Комментарии я оставляю для себя :)
- */
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-// То, что приходит от пользователя при создании/обновлении
 public class UserRequest {
+
+    @NotBlank(message = "Имя не может быть пустым")
+    @Size(min = 2, max = 100, message = "Имя должно быть от 2 до 100 символов")
     private String name;
+
+    @NotBlank(message = "Email не может быть пустым")
+    @Email(message = "Некорректный формат email")
     private String email;
+
+    @Min(value = 0, message = "Возраст не может быть отрицательным")
     private Integer age;
 
     // Конструкторы
@@ -19,7 +27,6 @@ public class UserRequest {
         this.age = age;
     }
 
-    // Геттеры и сеттеры
     public String getName() {
         return name;
     }
